@@ -86,6 +86,7 @@
 #define DSLH_DIAGNOSTIC_TYPE_Download               7
 #define DSLH_DIAGNOSTIC_TYPE_Upload                 8
 #define DSLH_DIAGNOSTIC_TYPE_UdpEcho                9
+#define DSLH_DIAGNOSTIC_TYPE_UdpEchoPlus            10
 #define DSLH_DIAGNOSTIC_TYPE_INVALID                0xFFFFFFFF
 
 /*
