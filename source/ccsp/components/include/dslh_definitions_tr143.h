@@ -90,7 +90,22 @@
 #define DSLH_TR143_DIAGNOSTIC_Canceled                          12
 #define DSLH_TR143_DIAGNOSTIC_Error_Internal                    13
 
+#define DSLH_TR143_DIAGNOSTIC_UDPEcho_True                      14
+#define DSLH_TR143_DIAGNOSTIC_UDPEcho_False                     15
+#define DSLH_TR143_DIAGNOSTIC_Error_CannotResolveHostName       16
+
+#define DSLH_TR143_ZERO                                         0
+#define DSLH_TR143_MAX_IP_ADDR_LENGTH                           45
 #define DSLH_TR143_MAX_STRING_LENGTH                            256
+
+/***********************************************************
+      UDP ECHO PLUS DEFAULT VALUES
+***********************************************************/
+#define UDPECHOPLUS_DEF_TIMEOUT 				300
+#define UDPECHOPLUS_DEF_PORT					7
+#define UDPECHOPLUS_DEF_REPETITIONS				10
+#define UDPECHOPLUS_DEF_BLOCKSIZE				24
+#define UDPECHOPLUS_DEF_ITT 					1000
 /***********************************************************
       TR143 DOWNLOAD DIAGNOSTICS INFO STRUCTURE
 ***********************************************************/
@@ -187,12 +202,58 @@ DSLH_TR143_UDP_ECHO_CONFIG, *PDSLH_TR143_UDP_ECHO_CONFIG;
                 u_info->Enable              = FALSE;                             \
                 u_info->UDPPort             = 0;                                 \
                 u_info->EchoPlusEnabled     = FALSE;                             \
-                u_info->EchoPlusSupported   = FALSE;                             \
+                u_info->EchoPlusSupported   = TRUE;                              \
         }                                                                        \
 
 #define DslhFreeUDPEchoConfig(u_info)                                            \
         {                                                                        \
             AnscFreeMemory(u_info);                                              \
+        }
+
+
+/***********************************************************
+      TR143 UDP ECHO PLUS DIAGNOSTICS INFO
+***********************************************************/
+
+typedef struct
+_DSLH_TR143_UDP_ECHO_PLUS_INFO
+{
+    ULONG                       DiagnosticsState;
+    ULONG                       Port;
+    ULONG                       NumberOfRepetitions;
+    ULONG                       Timeout;
+    ULONG                       DataBlockSize;
+    ULONG                       DSCP;
+    ULONG                       InterTransmissionTime;
+    char                        Interface[DSLH_TR143_MAX_STRING_LENGTH];
+    char                        Host[DSLH_TR143_MAX_STRING_LENGTH];
+    char                        ProtocolVersion[DSLH_TR143_MAX_STRING_LENGTH];
+    char                        IPAddressUsed[DSLH_TR143_MAX_STRING_LENGTH];
+    BOOL                        EnableIndividualPacketResults;
+    ULONG                       UpdatedAt;
+}
+DSLH_TR143_UDP_ECHO_PLUS_INFO, *PDSLH_TR143_UDP_ECHO_PLUS_INFO;
+
+#define DslhInitUDPEchoPlusInfo(u_info)                                                 \
+        {                                                                               \
+                AnscZeroMemory(u_info->Interface, DSLH_TR143_MAX_STRING_LENGTH);        \
+                AnscZeroMemory(u_info->Host, DSLH_TR143_MAX_STRING_LENGTH);             \
+                AnscZeroMemory(u_info->ProtocolVersion, DSLH_TR143_MAX_STRING_LENGTH);  \
+                AnscZeroMemory(u_info->IPAddressUsed, DSLH_TR143_MAX_IP_ADDR_LENGTH);   \
+                u_info->DiagnosticsState                = DSLH_TR143_ZERO;              \
+                u_info->Port                            = UDPECHOPLUS_DEF_PORT;         \
+                u_info->NumberOfRepetitions             = UDPECHOPLUS_DEF_REPETITIONS;  \
+                u_info->Timeout                         = UDPECHOPLUS_DEF_TIMEOUT;      \
+                u_info->DataBlockSize                   = UDPECHOPLUS_DEF_BLOCKSIZE;    \
+                u_info->DSCP                            = DSLH_TR143_ZERO;              \
+                u_info->InterTransmissionTime           = UDPECHOPLUS_DEF_ITT;          \
+                u_info->EnableIndividualPacketResults   = FALSE;                        \
+		u_info->UpdatedAt                       = 0;                            \
+        }
+
+#define DslhFreeUDPEchoPlusInfo(u_info)                                                 \
+        {                                                                               \
+            AnscFreeMemory(u_info);                                                     \
         }
 
 #endif
