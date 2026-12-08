@@ -29,7 +29,6 @@ Environment="Subsys=eRT."
 Environment="LOG4C_RCPATH=/etc"
 EnvironmentFile=/etc/device.properties
 ExecStartPre=-/bin/sh -c 'rm -rf /tmp/pam_initialized'
-ExecStartPre=-/bin/sh -c 'echo "PAM_DBG waiting for PSM, uptime=$$(cut -d. -f1 /proc/uptime)"; i=0; v=""; while [ $$i -lt 60 ]; do v=$$(psmcli get dmsb.MultiLAN.PrimaryLAN_l3net 2>/dev/null); [ -n "$$v" ] && break; i=$$((i+1)); sleep 1; done; echo "PAM_DBG PSM wait done after $$i s, value=$$v, uptime=$$(cut -d. -f1 /proc/uptime)"'
 ExecStartPre=/bin/sh -c '(/usr/ccsp/pam/GwProvCheck.sh)'
 ExecStart=/bin/sh -c '/usr/bin/CcspPandMSsp -subsys $Subsys'
 ExecStopPost=/bin/sh -c 'echo "`date`: Stopping/Restarting CcspPandMSsp" >> ${PROCESS_RESTART_LOG}'
