@@ -372,6 +372,12 @@ int PSM_Get_Record_Value_rbus
     int i = 0;
     char* pTmp = NULL;
     CCSP_MESSAGE_BUS_INFO *bus_info = (CCSP_MESSAGE_BUS_INFO *)bus_handle;
+    if (bus_info == NULL){
+        CcspTraceError(("%s: bus_handle is NULL, cannot proceed with rbus call\n", __FUNCTION__));
+        *val_size = 0;
+        *parameterval = NULL;
+        return CCSP_ERR_INVALID_PARAMETER_VALUE;
+    }
     rbusObject_t inParams = NULL, outParams = NULL;
     rbusObject_Init(&inParams, NULL);
     rbusProperty_t list = NULL;
