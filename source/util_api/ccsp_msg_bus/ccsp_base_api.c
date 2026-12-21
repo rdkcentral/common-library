@@ -665,6 +665,12 @@ int CcspBaseIf_getParameterValues_rbus(
     size_t len;
     CCSP_MESSAGE_BUS_INFO *bus_info = (CCSP_MESSAGE_BUS_INFO *)bus_handle;
     rbusProperty_t outputVals = NULL;
+
+    if (bus_info == NULL)
+    {
+        CcspTraceError(("%s: bus_info is NULL\n", __FUNCTION__));
+        return CCSP_FAILURE;
+    }
     /* There is a case which we have seen in RDKB-29328, where set is called with Size as 0.
      * No action to be taken for that..
      */
@@ -1682,6 +1688,12 @@ int CcspBaseIf_registerCapabilities_rbus(
     int err;
     int isSubCacheLoaded = 0;
     CCSP_MESSAGE_BUS_INFO *bus_info = (CCSP_MESSAGE_BUS_INFO *)bus_handle;
+
+    if (bus_info == NULL)
+    {
+        CcspTraceError(("%s: bus_info is NULL\n", __FUNCTION__));
+        return CCSP_FAILURE;
+    }
 
     isSubCacheLoaded = Ccsp_RbusSubscriptions_create(component_name);
     for(i = 0; i < size; i++)
