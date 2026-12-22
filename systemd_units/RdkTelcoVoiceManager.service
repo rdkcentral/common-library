@@ -1,7 +1,7 @@
 [Unit]
 Description=RdkTelcoVoiceManager service
 
-After=CcspCrSsp.service
+After=CcspCrSsp.service json_hal_server_voice.service
 
 [Service]
 Type=forking
